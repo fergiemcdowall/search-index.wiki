@@ -1,1 +1,3 @@
-Welcome to the search-index wiki!
+Welcome to the search-index 
+
+[[index structure]]
