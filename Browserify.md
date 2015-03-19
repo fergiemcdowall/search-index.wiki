@@ -28,12 +28,12 @@ In an ideal world, you could now run `browserify` and all would be well.
 For me however, some additional steps were necessary:  
 
  1. run `npm install WNdb`  
-    For me this was necessary, because *WNdb* seems to be a hidden dependency in the *natural* module - and running `browserify` complained that it was missing.
+    This was necessary, because *WNdb* seems to be a hidden dependency in the *natural* module - and running `browserify` complained that it was missing.
 
  1. run `npm install ffi`  
     if it fails, run `npm install ffi -f`  
-    Next there was a hidden dependency for *lapack* in *natural* - but *lapack* depends on *ffi* which refused to build on system. In the end, I persuaded *ffi* to build, by setting its node-gyp target version to 0.8.6 - surely not the nicest solution, but it finally get *ffi* to build. First we need to install *ffi* with the *force* switch (i.e. *-f*), so that it is not deleted when it fails to build.
-   * in order to get *ffi* to build, I applied a *dirty* hack:  
+    This was necessary due to a hidden dependency for *lapack* in *natural* - but *lapack* depends on *ffi* which refused to build on system. In the end, I persuaded *ffi* to build, by setting its node-gyp target version to 0.8.6 - surely not the nicest solution, but it finally got *ffi* to build. So first we need to install *ffi* with the *force* switch (i.e. *-f*), so that it is not deleted when it fails to build.
+   * getting *ffi* to build with the *dirty* hack of changing the targeted version:  
      edit `node_modules\ffi\package.json`: in `"scripts"` change  
       `"install": "node-gyp rebuild"`  
       to  
@@ -62,7 +62,7 @@ search-index already has some preparations for dealing with this problem, but I 
 
 ### HACKs in search-index
 
-I needed to disable the use *winston* in search-index. The *browserify* entry file `browser.js` already sets the flag `winston = false`, but as far as I could see, the code in search-index does not yet evaluate this flag.
+I needed to disable the use *winston* in search-index. The *browserify* entry-file `\browser.js` already sets the flag `winston = false`, but as far as I could see, the code in search-index does not yet evaluate this flag.
 
 So I did some dirty hacking in order to disable *winston* based on the existing flag-value. The files that needed changing were:
 ```
